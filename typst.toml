@@ -1,6 +1,6 @@
 [package]
 name = "visillos-excelencia"
-version = "0.3.0"
+version = "0.3.1"
 entrypoint = "lib.typ"
 compiler = "0.13.0"
 authors = ["Jesús Manuel González Meneses"]

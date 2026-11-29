@@ -10,11 +10,10 @@ Esta plantilla automatiza la creación de la portada, los índices (general, de 
 
 ## Uso
 
-Para crear un proyecto con la versión 0.3.0 publicada en
-[Typst Universe](https://typst.app/universe/package/visillos-excelencia/), ejecuta:
+Para crear un proyecto con esta versión, ejecuta:
 
 ```bash
-typst init @preview/visillos-excelencia:0.3.0 mi-proyecto
+typst init @preview/visillos-excelencia:0.3.1 mi-proyecto
 ```
 
 Esto creará una nueva carpeta llamada `mi-proyecto` con la estructura de archivos necesaria y un archivo `main.typ` listo para ser editado.
@@ -105,7 +104,7 @@ siendo solo la línea del `#import` del `main.typ`.
 ## Ejemplo de main.typ
 
 ```typst
-#import "@preview/visillos-excelencia:0.3.0": *
+#import "@preview/visillos-excelencia:0.3.1": *
 
 #show: proyecto.with(
   titulo: "Impacto de la Inteligencia Artificial en la Educación",

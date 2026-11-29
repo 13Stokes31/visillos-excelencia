@@ -1,4 +1,4 @@
-#import "@preview/visillos-excelencia:0.3.0": *
+#import "@preview/visillos-excelencia:0.3.1": *
 
 // Aquí configuras los datos de tu proyecto.
 // (El trabajo de ejemplo es inventado: sustituye los capítulos por los tuyos.)

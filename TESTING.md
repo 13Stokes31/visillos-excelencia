@@ -11,9 +11,17 @@ a esta copia y compila con ella:
 ```bash
 ruta_prueba=$(mktemp -d)
 mkdir -p "$ruta_prueba/preview/visillos-excelencia"
-ln -s "$PWD" "$ruta_prueba/preview/visillos-excelencia/0.3.0"
+ln -s "$PWD" "$ruta_prueba/preview/visillos-excelencia/0.3.1"
 typst compile --package-path "$ruta_prueba" --root template template/main.typ "$ruta_prueba/visillos.pdf"
 ```
+
+## 0.3.1
+
+- [x] **Margen de los pies.** Con `doble-cara: true`, compilar el ejemplo completo
+      y un proyecto con dos capítulos breves y sin portadillas. Al pasar de
+      romanos a arábigos, verificar que el número queda a la izquierda en las
+      páginas físicas pares y a la derecha en las impares. Con `doble-cara: false`
+      comprobar que todos quedan a la derecha.
 
 ## 0.3.0
 
@@ -37,11 +45,6 @@ typst compile --package-path "$ruta_prueba" --root template template/main.typ "$
       debe salir parecido.
 - [ ] **Doble cara.** Con `doble-cara: true` los capítulos y los anexos empiezan en
       página impar.
-- [x] **Margen de los pies.** Con `doble-cara: true`, compilar el ejemplo completo
-      y un proyecto con dos capítulos breves y sin portadillas. Al pasar de
-      romanos a arábigos, verificar que el número queda a la izquierda en las
-      páginas físicas pares y a la derecha en las impares. Con `doble-cara: false`
-      comprobar que todos quedan a la derecha.
 - [ ] **typst.app.** Con la 0.3.0 ya publicada, crear un proyecto desde la plantilla
       en typst.app y comprobar que compila (incluido el contador, que usa el paquete
       `wordometer`).
