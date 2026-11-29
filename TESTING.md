@@ -3,17 +3,16 @@
 Comprobaciones manuales: cosas ya hechas que falta verificar a mano. Se marcan al
 comprobarlas.
 
-## Cómo compilar la plantilla sin publicar el paquete
+## Cómo compilar el código del repositorio
 
-El `main.typ` de la plantilla importa `@preview/visillos-excelencia:<versión>`, que
-no existe hasta que Universe acepta la versión. Para probar el código local, se
-crea un directorio de paquetes que apunte al repo y se compila con él:
+Desde la raíz del repositorio, crea una carpeta de paquetes temporal que apunte
+a esta copia y compila con ella:
 
 ```bash
-mkdir -p /tmp/pk/preview/visillos-excelencia
-ln -sfn ~/Proyectos/visillos-excelencia /tmp/pk/preview/visillos-excelencia/0.3.0
-cd ~/Proyectos/visillos-excelencia/template
-typst compile --package-path /tmp/pk main.typ /tmp/visillos.pdf
+ruta_prueba=$(mktemp -d)
+mkdir -p "$ruta_prueba/preview/visillos-excelencia"
+ln -s "$PWD" "$ruta_prueba/preview/visillos-excelencia/0.3.0"
+typst compile --package-path "$ruta_prueba" --root template template/main.typ "$ruta_prueba/visillos.pdf"
 ```
 
 ## 0.3.0
@@ -30,14 +29,19 @@ typst compile --package-path /tmp/pk main.typ /tmp/visillos.pdf
 - [ ] **Anexos tras un capítulo con apartados.** Si el último capítulo antes de
       `#show: anexos` tiene `==` apartados, el primer anexo sigue siendo «Anexo I»
       (no «Anexo III»).
-- [ ] **Contador de palabras.** Con `contar-palabras: true`, debajo del índice sale
-      «Extensión del trabajo: N palabras» (con la plantilla de ejemplo, 5695). Con
-      `false`, no sale nada.
+- [x] **Contador de palabras.** Con `contar-palabras: true`, debajo del índice del
+      ejemplo sale «Extensión del trabajo: 1653 palabras». Con `false`, no sale
+      el recuento.
 - [ ] **El recuento es razonable en un proyecto real.** Comparar el número con el
       recuento de un procesador de textos sobre el mismo texto (sin figuras ni tablas):
       debe salir parecido.
 - [ ] **Doble cara.** Con `doble-cara: true` los capítulos y los anexos empiezan en
       página impar.
+- [x] **Margen de los pies.** Con `doble-cara: true`, compilar el ejemplo completo
+      y un proyecto con dos capítulos breves y sin portadillas. Al pasar de
+      romanos a arábigos, verificar que el número queda a la izquierda en las
+      páginas físicas pares y a la derecha en las impares. Con `doble-cara: false`
+      comprobar que todos quedan a la derecha.
 - [ ] **typst.app.** Con la 0.3.0 ya publicada, crear un proyecto desde la plantilla
       en typst.app y comprobar que compila (incluido el contador, que usa el paquete
       `wordometer`).

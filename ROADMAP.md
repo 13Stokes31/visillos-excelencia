@@ -5,12 +5,6 @@ Lo que está por hacer o por decidir. Lo ya hecho pero sin comprobar está en
 
 ## Pendiente
 
-### Publicar la 0.3.0 en Universe
-Estado: **PR abierto, falta el merge**. PR typst/packages#6140 enviado el
-2026-10-17 con los tres checks en verde; etiqueta `v0.3.0` en el repo. Si los
-revisores piden cambios, corregir, mover la etiqueta (`git tag -f` + push --force)
-y copiar los ficheros a la rama `visillos-excelencia-0.3.0` del fork.
-
 ### Mantener a la par con luisito-u
 Estado: **abierto**. `luisito-u` es una copia de esta plantilla con otra portada y
 otras fuentes, y comparte la misma configuración del `main.typ` (basta con cambiar
@@ -23,10 +17,6 @@ bibliografía → listas. En muchos trabajos académicos la bibliografía va ant
 anexos. Cambiarlo moverá la bibliografía en los proyectos de los alumnos que
 actualicen.
 
-### Versión mínima de Typst sin comprobar
-Estado: **abierto**. `typst.toml` dice `compiler = "0.13.0"`, pero solo se ha
-compilado con 0.15. Comprobarlo con 0.13 o subir el mínimo.
-
 ### Validar parámetros (menor)
 Estado: **propuesta**. `lista-figuras`, `lista-tablas`, `doble-cara` y
 `contar-palabras` aceptan cualquier valor sin avisar. Un `assert` con mensaje claro
@@ -36,6 +26,14 @@ ayudaría a los alumnos que se equivoquen al escribirlos.
 Estado: **propuesta**. Un documento de prueba en `tests/` con dos capítulos,
 figuras, tablas, ecuaciones, referencias y anexos, compilado a una y doble cara.
 De momento basta con `TESTING.md`.
+
+## Comprobaciones cerradas
+
+- La 0.3.0 está disponible en Typst Universe. El
+  [PR de publicación](https://github.com/typst/packages/pull/6140)
+  se integró el 21 de octubre de 2026.
+- El ejemplo compila con Typst 0.13.0, el mínimo declarado. Esa versión
+  muestra avisos de la dependencia transitiva Elembic 1.1.1.
 
 ## Descartado (no re-proponer)
 
