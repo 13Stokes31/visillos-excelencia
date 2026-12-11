@@ -12,36 +12,15 @@ Isaac Newton la propuso en 1701 en un breve artículo publicado de forma anónim
 
 En este trabajo comprobamos experimentalmente si el café de una taza corriente sigue esta ley, y medimos cuánto cambia el enfriamiento cuando la taza está tapada.
 
-== Objetivos
-
-// Lista numerada: cada elemento empieza por "+".
-El objetivo general es *comprobar si el enfriamiento de una taza de café sigue la ley de Newton*. Para ello nos planteamos estos objetivos específicos:
-
-+ Medir la temperatura del café a lo largo del tiempo con un método sencillo y repetible.
-+ Ajustar los datos a un modelo exponencial y calcular la constante de enfriamiento.
-+ Comparar una taza con tapa y otra sin tapa.
-+ Responder a la pregunta inicial: ¿cuánto tarda el café en dejar de estar «caliente»?
-
-== Hipótesis
-
-// Un recuadro de color con las herramientas de Typst, sin paquetes.
-#block(
-  fill: rgb("#e8f6f3"),
-  stroke: (left: 3pt + rgb("#279985")),
-  inset: 12pt,
-  width: 100%,
-)[
-  *Hipótesis.* La temperatura del café se acerca a la del ambiente de forma exponencial, y la taza tapada se enfría más despacio porque pierde menos calor por evaporación.
-]
-
 == Estructura del trabajo
 
 // Lista de viñetas: cada elemento empieza por "-". Con sangría se anidan.
 El trabajo se organiza así:
 
-- El @marco-teorico[capítulo] explica la física y las matemáticas del enfriamiento.
+- El @antecedentes[capítulo] explica la física y las matemáticas del enfriamiento.
+- El @hipotesis[capítulo] plantea la hipótesis y los objetivos.
 - El @metodologia[capítulo] describe el material y el procedimiento.
-- Los capítulos de resultados y discusión presentan y analizan las medidas:
+- El @resultados[capítulo] presenta y analiza las medidas:
   - primero, los datos y sus gráficas;
   - después, su interpretación y sus limitaciones.
 - Los anexos recogen los datos completos (@anexo-datos), la deducción de las fórmulas (@anexo-deduccion) y la hoja de registro que usamos (@anexo-registro).

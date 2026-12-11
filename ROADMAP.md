@@ -5,17 +5,13 @@ Lo que está por hacer o por decidir. Lo ya hecho pero sin comprobar está en
 
 ## Pendiente
 
-### Mantener a la par con luisito-u
+### Arreglos comunes con luisito-u
 Estado: **abierto**. `luisito-u` es una copia de esta plantilla con otra portada y
-otras fuentes, y comparte la misma configuración del `main.typ` (basta con cambiar
-el import). Cualquier arreglo o parámetro nuevo de `lib.typ` hay que llevarlo
-también a `luisito-u`.
-
-### ¿Bibliografía antes de los anexos?
-Estado: **por decidir**. Ahora el orden es: capítulos → anexos → glosario →
-bibliografía → listas. En muchos trabajos académicos la bibliografía va antes de los
-anexos. Cambiarlo moverá la bibliografía en los proyectos de los alumnos que
-actualicen.
+otras fuentes. Desde la 0.4.0 se mantiene como plantilla independiente (decisión del
+usuario): los parámetros de las pautas del centro (`margen`, `sangria`,
+`salto-de-pagina-en-capitulo`, el nuevo `interlineado` y los documentos del
+programa) son solo de visillos-excelencia. Los arreglos de errores de la parte
+común sí conviene llevarlos también a `luisito-u`.
 
 ### Validar parámetros (menor)
 Estado: **propuesta**. `lista-figuras`, `lista-tablas`, `doble-cara` y
@@ -28,6 +24,10 @@ figuras, tablas, ecuaciones, referencias y anexos, compilado a una y doble cara.
 De momento basta con `TESTING.md`.
 
 ## Comprobaciones cerradas
+
+- 0.4.0 (11-12-2026): adaptada a las pautas del centro. Bibliografía antes de los
+  anexos, contador con el índice y sin anexos, visto bueno del tutor y compromiso
+  de integridad, y el ejemplo reorganizado con los apartados de las pautas.
 
 - La 0.3.0 está disponible en Typst Universe. El
   [PR de publicación](https://github.com/typst/packages/pull/6140)

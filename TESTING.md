@@ -11,9 +11,36 @@ a esta copia y compila con ella:
 ```bash
 ruta_prueba=$(mktemp -d)
 mkdir -p "$ruta_prueba/preview/visillos-excelencia"
-ln -s "$PWD" "$ruta_prueba/preview/visillos-excelencia/0.3.1"
+ln -s "$PWD" "$ruta_prueba/preview/visillos-excelencia/0.4.0"
 typst compile --package-path "$ruta_prueba" --root template template/main.typ "$ruta_prueba/visillos.pdf"
 ```
+
+## 0.4.0
+
+Comprobado ya al prepararla (11-12-2026, Typst 0.15.1): el ejemplo compila sin
+avisos; orden de páginas portada → agradecimientos → resumen → abstract → índice →
+capítulos → referencias → anexos → glosario → listas → visto bueno → compromiso; el
+contador da 1.471 palabras (índice 90 y capítulos 1.381, igual que contando cada
+fichero por separado); sin anexos, la bibliografía va al final; con
+`salto-de-pagina-en-capitulo: false` los capítulos siguen en la misma página; y el
+`main.typ` de la 0.3.1 compila cambiando solo el import.
+
+- [ ] **Formato impreso.** Imprimir una página de texto al 100 %: márgenes de
+      2,54 cm, Times New Roman de 12 pt, doble espacio (24 pt entre líneas), sangría
+      de 1,27 cm y notas al pie de 10 pt con interlineado sencillo.
+- [ ] **Documentos del programa.** Con `carta-tutor: true`, `declaracion-integridad:
+      true` y tres logos en `logos-documentos`: cada documento cabe en una cara, los
+      logos salen a la misma altura, los datos coinciden con la portada, la fecha es
+      la de la portada y no hay número de página ni entrada en el índice. La página
+      siguiente a ellos (si la hubiera) no salta un número.
+- [ ] **typst.app sin Times New Roman.** Crear un proyecto desde la plantilla 0.4.0:
+      compila con Libertinus Serif y un aviso de fuente; al subir los `.ttf` de
+      Times New Roman, el aviso desaparece.
+- [ ] **Proyecto de un alumno con la 0.3.1.** Cambiar solo el import a la 0.4.0:
+      compila, con el formato nuevo. Si su `main.typ` tenía `interlineado: 1em`,
+      sale apretado: hay que borrarlo (ver README).
+- [ ] **Resumen largo.** Con un resumen de más de 250 palabras y
+      `contar-palabras: true`, sale el aviso bajo el índice.
 
 ## 0.3.1
 
@@ -64,7 +91,7 @@ typst compile --package-path "$ruta_prueba" --root template template/main.typ "$
       las tablas.
 - [ ] **Datos desde el CSV.** Cambiar un valor en `Archivos/Datos/enfriamiento.csv`:
       cambian a la vez la tabla del Anexo I y las dos gráficas.
-- [ ] **figura con borde y nota.** En la Figura 3.1 (montaje), borde negro completo
-      y debajo «*Nota.* Elaboración propia.» en letra pequeña; la Figura 4.1 y la
-      Tabla 4.2 también llevan nota. Con `borde: false` o sin `nota:`, desaparecen
+- [ ] **figura con borde y nota.** En la Figura 4.1 (montaje), borde negro completo
+      y debajo «*Nota.* Elaboración propia.» en letra pequeña; la Figura 5.1 y la
+      Tabla 5.2 también llevan nota (numeración desde la 0.4.0). Con `borde: false` o sin `nota:`, desaparecen
       sin romper nada, y `@fig-montaje` sigue citando la figura.

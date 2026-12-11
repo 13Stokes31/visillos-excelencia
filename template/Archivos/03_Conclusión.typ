@@ -1,4 +1,4 @@
-= Conclusión
+= Conclusiones
 
 Hemos comprobado que una taza de café se enfría siguiendo la ley de enfriamiento de Newton: la diferencia entre su temperatura y la del ambiente disminuye de forma exponencial, con una constante de enfriamiento que hemos medido con mucha precisión.
 

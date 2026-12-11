@@ -1,6 +1,6 @@
-// La etiqueta <marco-teorico> permite citar este capítulo con @marco-teorico.
+// La etiqueta <antecedentes> permite citar este capítulo con @antecedentes.
 
-= Marco teórico <marco-teorico>
+= Antecedentes <antecedentes>
 
 == Calor y temperatura
 
