@@ -19,9 +19,9 @@
   // margen: 2.54cm,
   // interlineado: 2em,      // 2em es doble espacio; 1.15em, sencillo
   // sangria: 1.27cm,        // 0pt para quitarla
-  // salto-de-pagina-en-capitulo: true, // false: los capítulos siguen en la misma página
   // color-acento: rgb("#279985"), // Color de los títulos
-  doble-cara: false, // Pon true si vas a imprimir a doble cara (capítulos en página impar)
+  doble-cara: true, // false para imprimir a una cara, sin reversos en blanco
+  salto-de-pagina-en-capitulo: true, // false para continuar en la misma página
   contar-palabras: false, // Pon true para ver bajo el índice la extensión (6.000 a 8.000 palabras)
 
   // Páginas iniciales: la plantilla les pone título, página propia y entrada en el índice.

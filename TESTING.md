@@ -5,15 +5,20 @@ comprobarlas.
 
 ## Cómo compilar el código del repositorio
 
-Desde la raíz del repositorio, crea una carpeta de paquetes temporal que apunte
-a esta copia y compila con ella:
+Sigue las instrucciones de [uso de la versión de GitHub](README.md#uso)
+para compilar con la copia local.
 
-```bash
-ruta_prueba=$(mktemp -d)
-mkdir -p "$ruta_prueba/preview/visillos-excelencia"
-ln -s "$PWD" "$ruta_prueba/preview/visillos-excelencia/0.4.0"
-typst compile --package-path "$ruta_prueba" --root template template/main.typ "$ruta_prueba/visillos.pdf"
-```
+## Formato libro
+
+Desde la raíz del repositorio, ejecuta `python3 tests/test_paginacion.py`.
+Necesitas Typst y `pdftotext` de Poppler.
+
+- [ ] **Impresión a doble cara.** Imprimir el ejemplo por el borde largo, sin
+      omitir páginas en blanco. Con la portada a la derecha, comprobar que los
+      preliminares, el índice y la introducción abren a la derecha y que los
+      números se leen en el margen exterior.
+- [ ] **Firmas.** Separar las dos últimas hojas. Cada una debe contener un
+      documento completo, con el reverso libre para firmar.
 
 ## 0.4.0
 

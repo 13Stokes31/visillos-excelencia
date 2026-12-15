@@ -12,7 +12,22 @@ Desde la 0.4.0 sigue las *Pautas para realizar la memoria y la exposición oral*
 
 ## Uso
 
-Para crear un proyecto con esta versión, ejecuta:
+Para usar la versión de GitHub con formato libro, descarga o clona este
+repositorio. En Linux, desde la raíz de la copia, puedes probarla con una
+carpeta temporal de paquetes.
+
+```bash
+paquetes=$(mktemp -d)
+mkdir -p "$paquetes/preview/visillos-excelencia"
+ln -s "$PWD" "$paquetes/preview/visillos-excelencia/0.4.0"
+typst init --package-path "$paquetes" @preview/visillos-excelencia:0.4.0 mi-proyecto
+typst compile --package-path "$paquetes" mi-proyecto/main.typ
+```
+
+Mantén `--package-path "$paquetes"` al recompilar en esa sesión. La copia de
+GitHub puede incluir cambios pendientes de publicación en Typst Universe.
+
+Para crear un proyecto con la versión del registro de Typst, ejecuta:
 
 ```bash
 typst init @preview/visillos-excelencia:0.4.0 mi-proyecto
@@ -24,7 +39,7 @@ Si usas la Typst Web App, simplemente dale a "Start from template" y busca `visi
 
 ## Compilar el documento
 
-Para generar el PDF final, navega a la carpeta de tu proyecto en la terminal y ejecuta:
+Desde la carpeta del proyecto, ejecuta el siguiente comando si usas la versión del registro. Para la copia de GitHub, añade la opción `--package-path` indicada arriba.
 
 ```bash
 typst compile main.typ
@@ -61,18 +76,18 @@ En el archivo `main.typ`, encontrarás la función `proyecto` que configura todo
 - `margen`: Los cuatro márgenes (por defecto `2.54cm`).
 - `interlineado`: Distancia entre líneas (por defecto `2em`, doble espacio; `1.15em` es el sencillo). **Cambió en la 0.4.0**: antes era el hueco entre líneas y valía `1em`; si lo tenías escrito en tu `main.typ`, bórralo o ponle el valor nuevo.
 - `sangria`: Sangría de la primera línea de cada párrafo (por defecto `1.27cm`; `0pt` la quita).
-- `salto-de-pagina-en-capitulo`: Por defecto `true`, cada capítulo empieza en página nueva. Con `false`, los capítulos siguen en la misma página; las páginas iniciales, la bibliografía, los anexos, el glosario y las listas siempre empiezan página.
+- `doble-cara` vale `true` por defecto. Las secciones abren en página impar y el número de página queda en el margen exterior.
+- `salto-de-pagina-en-capitulo` vale `true` por defecto. Ponlo en `false` para que los capítulos sigan en la misma página. Consulta [Formato libro](#formato-libro).
 - `color-acento`: Color de los títulos de capítulo (por defecto `rgb("#279985")`).
 - `agradecimientos`, `resumen`, `abstract`: Las páginas iniciales, en ese orden. La plantilla les pone título, página propia, numeración romana y entrada en el índice.
 - `bibliografia`: La bibliografía, p. ej. `bibliography("referencias.yaml", style: "american-psychological-association", title: "Referencias bibliográficas")`. Va detrás de las conclusiones y antes de los anexos (o al final, si no hay anexos).
 - `lista-figuras`, `lista-tablas`: Las listas van al final, después de los anexos y el glosario. Por defecto (`auto`) cada una aparece solo si el documento tiene figuras/tablas; con `true` aparece siempre y con `false` nunca.
-
-Cualquier pieza opcional (abstract, resumen, agradecimientos, bibliografía y listas) se quita igual: con `false` o `none`.
-- `doble-cara`: Por defecto `false`. Ponlo a `true` si vas a imprimir a doble cara: cada capítulo abrirá en página impar (insertando páginas en blanco donde haga falta) y los números de página irán en el lado exterior.
 - `contar-palabras`: Por defecto `false`. Con `true`, debajo del índice aparece la extensión de la memoria, con un aviso si no está entre 6.000 y 8.000 palabras o si el resumen pasa de 250. Cuenta el índice (la palabra «Índice» y el texto de cada entrada, sin números de apartado ni de página) y los capítulos desde la introducción hasta las conclusiones. No cuenta la portada, las páginas iniciales, la bibliografía, los anexos, el glosario, las listas, las figuras y tablas (con sus títulos), las notas al pie y de figura, las ecuaciones ni las citas. Una palabra es una secuencia seguida de letras o cifras: «1923» o «6.000» cuentan como una.
 - `carta-tutor`, `declaracion-integridad`: Por defecto `false`. Con `true` añaden al final el informe de visto bueno del tutor y el compromiso de integridad académica (ver más abajo).
 - `curso`: El curso académico del visto bueno, p. ej. `"2026-2027"`. Sin él, queda una línea para rellenarlo a mano.
 - `logos-documentos`: Los logos de la cabecera de esos dos documentos, p. ej. `(image("Logos/centro.png"), image("Logos/excelencia.png"))`. Salen todos a la misma altura.
+
+Para omitir el abstract, el resumen, los agradecimientos, la bibliografía o las listas, usa `false` o `none`.
 
 ## Anexos
 
@@ -90,6 +105,34 @@ Además, la plantilla numera figuras, tablas y ecuaciones **por capítulo** (Fig
 Con `carta-tutor: true` y `declaracion-integridad: true`, la plantilla añade al final de la memoria los dos documentos que pide el programa, con el texto de los modelos de la coordinación. Toman el título, el alumno, el tutor, el instituto, el lugar y la fecha de la portada, de modo que no hay que escribirlos otra vez. Cada uno ocupa una cara, con interlineado sencillo, sin cabecera ni número de página y sin entrada en el índice. Se firman a mano después de imprimir.
 
 Los logos oficiales no vienen en el paquete: súbelos a tu proyecto y pásalos con `logos-documentos`.
+
+## Formato libro
+
+La portada lleva el reverso en blanco. Cada sección preliminar y el índice
+empiezan en página impar, a la derecha del libro abierto. Si el índice ocupa
+dos páginas, se aprovechan ambas caras de la hoja. La introducción siempre
+abre una hoja nueva y lleva el número 1.
+
+Los preliminares y el índice se numeran en romanos. Los reversos de relleno
+cuentan en la paginación y quedan totalmente en blanco. La bibliografía, el
+bloque de anexos, el glosario y cada lista final también abren en página impar.
+La plantilla termina con la última página de contenido.
+
+Para que los capítulos continúen donde termina el anterior, usa estos valores
+en `proyecto.with(...)` de `main.typ`.
+
+```typst no-run
+doble-cara: true,
+salto-de-pagina-en-capitulo: false,
+```
+
+Con `salto-de-pagina-en-capitulo: true` cada capítulo abre en página impar.
+Con `doble-cara: false` se omiten los reversos de relleno y los saltos llevan
+a la página siguiente. Si partes de un proyecto anterior, revisa el valor de
+`doble-cara` en tu `main.typ`, que tiene prioridad sobre el valor por defecto.
+
+El visto bueno del tutor y el compromiso de integridad, si están activados,
+van en hojas independientes para que puedan firmarse por separado.
 
 ## Imprimir
 
@@ -116,8 +159,7 @@ En lugar de la ruta puede ir una tabla o una gráfica: `#figura(table(…), titu
 La nota sale debajo, en letra pequeña y con «*Nota.*» delante, y admite citas
 (`@etiqueta`). El `#figure` normal de Typst sigue funcionando igual.
 
-`funciones.typ` no depende de la plantilla: el cambio de una plantilla a otra sigue
-siendo solo la línea del `#import` del `main.typ`.
+Puedes conservar `funciones.typ` al cambiar de plantilla.
 
 ## Ejemplo de main.typ
 
@@ -151,7 +193,7 @@ siendo solo la línea del `#import` del `main.typ`.
 
 ## Plantilla hermana: luisito-u
 
-[luisito-u](https://github.com/13Stokes31/luisito-u) comparte la configuración básica con otra portada (la de los premios de ciencia para Bachillerato). Un proyecto se pasa de una a otra cambiando la línea del `#import` y quitando los parámetros propios de visillos-excelencia 0.4.0 (`margen`, `sangria`, `salto-de-pagina-en-capitulo` y los de los documentos del programa).
+[luisito-u](https://github.com/13Stokes31/luisito-u) usa otra portada para los premios de ciencia de Bachillerato. Ambas plantillas comparten `doble-cara` y `salto-de-pagina-en-capitulo`. Para pasar a Luisito, cambia el `#import`, quita `margen`, `sangria` y los parámetros de los documentos del programa, y revisa `interlineado`, que se interpreta de forma distinta.
 
 ## Licencia
 

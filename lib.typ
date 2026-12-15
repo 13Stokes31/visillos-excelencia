@@ -106,7 +106,7 @@
   bibliografia: none,      // p. ej. bibliography("referencias.yaml", style: "american-psychological-association")
   lista-figuras: auto,     // auto: solo si hay figuras · true: siempre · false/none: nunca
   lista-tablas: auto,      // auto: solo si hay tablas · true: siempre · false/none: nunca
-  doble-cara: false,       // true: capítulos en página impar (para imprimir a doble cara)
+  doble-cara: true,        // false: sin páginas de relleno y con el pie a la derecha
   contar-palabras: false,  // true: muestra bajo el índice la extensión (índice y capítulos)
   // Documentos del programa, al final, sin número de página ni entrada en el índice
   carta-tutor: false,      // true: informe de visto bueno del tutor
@@ -121,8 +121,15 @@
   // Metadatos del PDF
   set document(title: a-texto(titulo), author: a-texto(autor))
 
-  // Salto de sección: solo fuerza página impar si se imprime a doble cara
-  let salto = () => pagebreak(weak: true, to: if doble-cara { "odd" } else { none })
+  let salto() = {
+    pagebreak(weak: true)
+    if doble-cara {
+      // Oculta cabecera y pie solo en el reverso que se intercala hasta la impar.
+      set page(header: none, footer: none)
+      pagebreak(weak: true, to: "odd")
+    }
+  }
+
   // El margen exterior depende de la página física aunque se reinicie el contador.
   let lado-de(pagina) = if doble-cara and calc.even(pagina) { left } else { right }
 
@@ -299,6 +306,9 @@
     }
   }
 
+  // Cierra el índice antes de reiniciar la numeración, incluso con capítulos seguidos.
+  salto()
+
   // Cuerpo del documento: numeración arábiga y cabecera con el capítulo actual
   set page(
     numbering: "1",
@@ -356,6 +366,8 @@
   // y toman los datos de la portada. Cada uno en una cara, con interlineado
   // sencillo, sin cabecera ni número de página, y sin consumir ninguno.
   let documento(nombre, contenido) = {
+    // Cada documento de firma abre hoja. No se añade un reverso al final.
+    if doble-cara { salto() }
     page(header: none, footer: none, {
       set par(leading: 0.15em, spacing: 0.9em)
       if logos-documentos.len() > 0 {

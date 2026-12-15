@@ -6,12 +6,10 @@ Lo que está por hacer o por decidir. Lo ya hecho pero sin comprobar está en
 ## Pendiente
 
 ### Arreglos comunes con luisito-u
-Estado: **abierto**. `luisito-u` es una copia de esta plantilla con otra portada y
-otras fuentes. Desde la 0.4.0 se mantiene como plantilla independiente (decisión del
-usuario): los parámetros de las pautas del centro (`margen`, `sangria`,
-`salto-de-pagina-en-capitulo`, el nuevo `interlineado` y los documentos del
-programa) son solo de visillos-excelencia. Los arreglos de errores de la parte
-común sí conviene llevarlos también a `luisito-u`.
+Las dos plantillas comparten la paginación a doble cara y el salto opcional
+entre capítulos. Mantener ambos comportamientos a la par. Visillos conserva
+los parámetros de margen y sangría, la interpretación del interlineado y los
+documentos propios del centro.
 
 ### Validar parámetros (menor)
 Estado: **propuesta**. `lista-figuras`, `lista-tablas`, `doble-cara` y
@@ -19,9 +17,8 @@ Estado: **propuesta**. `lista-figuras`, `lista-tablas`, `doble-cara` y
 ayudaría a los alumnos que se equivoquen al escribirlos.
 
 ### Pruebas automáticas (menor)
-Estado: **propuesta**. Un documento de prueba en `tests/` con dos capítulos,
-figuras, tablas, ecuaciones, referencias y anexos, compilado a una y doble cara.
-De momento basta con `TESTING.md`.
+Las pruebas de paginación cubren una y dos caras. Queda ampliar la cobertura
+a figuras, tablas, ecuaciones, referencias y anexos.
 
 ## Comprobaciones cerradas
 
